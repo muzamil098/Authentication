@@ -53,71 +53,73 @@ const Register = () => {
   }
 
   return (
-    <div className={styles.formContainer}>
-      <form className={styles.form} onSubmit={submitHandler}>
-        <h2 className={styles.heading}>Create Account</h2>
+    <div className={styles.wrapper}>
+      <div className={styles.formContainer}>
+        <form className={styles.form} onSubmit={submitHandler}>
+          <h2 className={styles.heading}>Create Account</h2>
 
-        <div className={styles.formGroup}>
-          <label htmlFor="name" className={styles.label}>
-            Full Name
-          </label>
+          <div className={styles.formGroup}>
+            <label htmlFor="name" className={styles.label}>
+              Full Name
+            </label>
 
-          <Input
-            id="name"
-            type="text"
-            onChangeHandler={onNameChangeHandler}
-            className={styles["input-field"]}
-            value={formInputValues.name}
-          />
+            <Input
+              id="name"
+              type="text"
+              onChangeHandler={onNameChangeHandler}
+              className={styles["input-field"]}
+              value={formInputValues.name}
+            />
 
-          <p className={styles.errorText}>{errors.name}</p>
-        </div>
+            <p className={styles.errorText}>{errors.name}</p>
+          </div>
 
-        <div className={styles.formGroup}>
-          <label htmlFor="email" className={styles.label}>
-            Email Address
-          </label>
+          <div className={styles.formGroup}>
+            <label htmlFor="email" className={styles.label}>
+              Email Address
+            </label>
 
-          <Input
-            id="email"
-            type="email"
-            onChangeHandler={onEmailChangeHandler}
-            className={styles["input-field"]}
-            value={formInputValues.email}
-          />
+            <Input
+              id="email"
+              type="email"
+              onChangeHandler={onEmailChangeHandler}
+              className={styles["input-field"]}
+              value={formInputValues.email}
+            />
 
-          <p className={styles.errorText}>{errors.email}</p>
-        </div>
+            <p className={styles.errorText}>{errors.email}</p>
+          </div>
 
-        <div className={styles.formGroup}>
-          <label htmlFor="password" className={styles.label}>
-            Password
-          </label>
+          <div className={styles.formGroup}>
+            <label htmlFor="password" className={styles.label}>
+              Password
+            </label>
 
-          <Input
-            id="password"
-            type="password"
-            onChangeHandler={onPasswordChangeHandler}
-            className={styles["input-field"]}
-            value={formInputValues.password}
-          />
+            <Input
+              id="password"
+              type="password"
+              onChangeHandler={onPasswordChangeHandler}
+              className={styles["input-field"]}
+              value={formInputValues.password}
+            />
 
-          <PasswordStrengthIndicator />
+            <PasswordStrengthIndicator />
 
-          <p className={styles.errorText}>{errors.password}</p>
-        </div>
+            <p className={styles.errorText}>{errors.password}</p>
+          </div>
 
-        <Button className={styles.btn} type="submit">
-          Register
-        </Button>
+          <Button className={styles.btn} type="submit">
+            Register
+          </Button>
 
-        <p className={styles.loginText}>
-          Already have an account?{" "}
-          <Link to="/" className={styles.loginLink}>
-            Login
-          </Link>
-        </p>
-      </form>
+          <p className={styles.loginText}>
+            Already have an account?{" "}
+            <Link to="/" className={styles.loginLink}>
+              Login
+            </Link>
+          </p>
+        </form>
+      </div>
     </div>
   );
 };

@@ -2,9 +2,27 @@
   display: flex;
   justify-content: center;
   align-items: center;
+
   width: 100%;
-  min-height: 100vh;
+  height: 100vh; /* important */
+
+  background: #0f0c29; /* fallback for old browsers */
+  background: -webkit-linear-gradient(
+    to right,
+    #24243e,
+    #302b63,
+    #0f0c29
+  ); /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(
+    to right,
+    #24243e,
+    #302b63,
+    #0f0c29
+  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
 }
+
+/* ================= INPUTS ================= */
+
 .input-wrapper {
   display: flex;
   flex-direction: column;
@@ -14,39 +32,108 @@
   width: 100%;
   padding: 12px 14px;
   font-size: 14px;
-  border-radius: 6px;
-  border: 1px solid #dcdcdc;
+
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
   outline: none;
-  transition: border 0.2s ease;
+  transition: all 0.2s ease;
+}
+
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .input-field:focus {
-  border-color: #4f46e5;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.15);
 }
+
+/* ================= BUTTON ================= */
+
 .btn {
   padding: 12px;
-  border: none;
-  border-radius: 6px;
+  border-radius: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
   font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  background-color: #4f46e5;
+  font-weight: 600;
   color: white;
-  transition: background 0.2s ease;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .btn:hover {
-  background-color: #4338ca;
+  background: rgba(255, 255, 255, 0.25);
 }
 
+/* ================= GLASS CARD ================= */
+
 .formContainer {
+  position: relative;
+
   width: 400px;
   margin: auto;
-  padding: 20px;
-  border-radius: 8px;
-  background: white;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 28px;
+
+  border-radius: 28px;
+  isolation: isolate;
+
+  background: rgba(255, 255, 255, 0.05);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    0px 0px 21px -8px rgba(255, 255, 255, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.25);
+
+  transition: all 0.3s ease;
 }
+
+/* inner glass shine */
+.formContainer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+
+  box-shadow: inset 0 0 12px -2px rgba(255, 255, 255, 0.7);
+
+  pointer-events: none;
+}
+
+/* distortion blur layer */
+.formContainer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ================= FORM ================= */
 
 .form {
   display: flex;
@@ -63,143 +150,47 @@
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 6px;
-  color: #333;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+/* ================= TEXT ================= */
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  z-index: 1000;
-}
-
-.modal {
-  width: 420px;
-  max-width: 90%;
-
-  background: #ffffff;
-  border-radius: 10px;
-
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-
-  display: flex;
-  flex-direction: column;
-
-  animation: modalFade 0.2s ease-in-out;
-}
-
-.modalHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding: 16px 20px;
-  border-bottom: 1px solid #eee;
-}
-
-.title {
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.closeBtn {
-  border: none;
-  background: transparent;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.modalBody {
-  padding: 20px;
-  line-height: 1.5;
-}
-
-.modalFooter {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-
-  padding: 16px 20px;
-  border-top: 1px solid #eee;
-}
-
-.primaryBtn {
-  padding: 8px 16px;
-  border: none;
-  background: #2563eb;
+.heading {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 24px;
+  font-weight: 700;
   color: white;
-  border-radius: 6px;
-  cursor: pointer;
 }
 
-.secondaryBtn {
-  padding: 8px 16px;
-  border: 1px solid #ccc;
-  background: white;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-@keyframes modalFade {
-  from {
-    transform: translateY(-10px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
 .errorText {
   margin-top: 4px;
   font-size: 13px;
-  color: #dc2626;
+  color: #ff6b6b;
 }
 
-.registerText {
-  margin-top: 14px;
-  font-size: 14px;
-  text-align: center;
-  color: #555;
-}
-
-.registerLink {
-  color: #2563eb;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.registerLink:hover {
-  text-decoration: underline;
-}
-.heading {
-  text-align: center;
-  margin-bottom: 20px;
-  font-size: 22px;
-  font-weight: 600;
-}
-
+.registerText,
 .loginText {
   margin-top: 14px;
   text-align: center;
   font-size: 14px;
-  color: #555;
+  color: rgba(255, 255, 255, 0.75);
 }
 
+.registerLink,
 .loginLink {
-  color: #2563eb;
-  text-decoration: none;
+  color: white;
   font-weight: 500;
+  text-decoration: none;
 }
 
+.registerLink:hover,
 .loginLink:hover {
   text-decoration: underline;
 }
+
+/* ================= PASSWORD RULES ================= */
+
 .container {
   margin-top: 8px;
   display: flex;
@@ -212,6 +203,7 @@
   align-items: center;
   font-size: 13px;
   gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .icon {
@@ -219,12 +211,38 @@
   font-weight: bold;
 }
 
-/* invalid state */
 .invalid {
-  color: #dc2626;
+  color: #ff6b6b;
 }
 
-/* valid state */
 .valid {
-  color: #16a34a;
+  color: #22c55e;
+}
+
+/* ================= LINKS ================= */
+
+.forgotPassword {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+
+.forgotPasswordLink {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+}
+
+.forgotPasswordLink:hover {
+  text-decoration: underline;
+}
+
+/* ================= DESCRIPTION ================= */
+
+.description {
+  text-align: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 20px;
+  line-height: 1.4;
 }
